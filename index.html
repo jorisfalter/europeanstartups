@@ -8,22 +8,58 @@
   <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
   <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v2.6.1/mapbox-gl.js'></script>
   <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v2.6.1/mapbox-gl.css' rel='stylesheet' />
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/styles.css">
   <script src="https://kit.fontawesome.com/52ca80b39c.js" crossorigin="anonymous"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L1BEPTNFW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-  <meta http-equiv="REFRESH" content="2; url=https://salty-reaches-74577.herokuapp.com/">
+    gtag('config', 'G-6L1BEPTNFW');
+  </script>
 
 </head>
 
 <body>
 
   <header>
-    <span><h2>We moved</h2></span>
-    <span><h3>to a new temporary location:</h3><span>
-      <span><h3><a href="https://salty-reaches-74577.herokuapp.com/">My new site on Heroku</a><span>
+    <!--   -->
+
+    <span>
+      <h2>European Startups</h2>
+    </span>
+    <!-- <div class = "menu"><h2>About</h2></div> -->
+    <span>
+      <h3>Between 10 and 150 employees</h3><span>
   </header>
+  <div id='map'></div>
+  <!-- <div class="jump-to"><h3>Jump To</h3></div> -->
+  <div class="vacancy">
+    <!-- <h3 class= "vacancyh3">a new role title here</h3> -->
+    <span class="vacancy-image">
+      <!-- <img src = "images/Amberscript.jpeg" height=80 width =80> -->
+    </span>
+    <span class="vacancy-content">
+      <span><i class="fas fa-users"></i></span><span class="vacancy-left vacancy-skills">the required skills
+        here</span><br>
+      <span><i class="fas fa-play"></i></span><span class="vacancy-left vacancy-employees">how many employees
+      </span><br>
+      <span><i class="fa fa-bullseye"></i></span><span class="vacancy-left vacancy-mission">company mission</span>
+      <!-- <p class= "vacancy-about">link to company recruitment pages</p> -->
+    </span>
 
 
+  </div>
+
+
+  <script src="geo.json"></script>
+  <script src="js/index.js"></script>
 
 </body>
 

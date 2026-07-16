@@ -14,6 +14,8 @@ data =
         employees: 112,
         founded: 2009,
         about: "https://explore.ecosia.org/jobs"
+        ,vacancyTitle: 'Software Engineer'
+        ,vacancyDescription: 'Pretend you know Go-lang or Javascript'
 
       }
     },
@@ -30,6 +32,8 @@ data =
         employees: '24',
         founded: '2018',
         about: 'https://www.overstory.com/careers'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
 
       }
     },
@@ -46,6 +50,8 @@ data =
         employees: '30',
         founded: '2020',
         about: 'https://pabio.notion.site/Work-at-Pabio-4acb956bee39436eb027bea37cdaf900'
+        ,vacancyTitle: 'Senior Full Stack JS/TS Engineer'
+        ,vacancyDescription: 'JavaScript Wizard, what else?'
       }
     },
     {
@@ -61,21 +67,25 @@ data =
         employees: '48',
         founded: '2016',
         about: 'https://jobs.relive.cc/'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     },
     {
       type: 'Feature',
       geometry: {
         type: 'Point',
-        coordinates: [24.754715247333383, 59.474408293901256]
+        coordinates: [24.75429975180128, 59.43702909554862]
       },
       properties: {
         title: 'Toggl',
         pics:'images/Toggl.png',
-        description: 'The incredibly simple timetracking app',
+        description: 'An incredibly simple timetracking app',
         employees: '100',
         founded: '2014',
         about: 'https://toggl.com/jobs/'
+        ,vacancyTitle: 'Backend'
+        ,vacancyDescription: 'Elixir'
       }
     },
     {
@@ -91,6 +101,8 @@ data =
         employees: '100',
         founded: '2011',
         about: 'https://zen.ly/jobs'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     },
     {
@@ -106,6 +118,8 @@ data =
         employees: '100',
         founded: '2011',
         about: 'https://citymapper.com/jobs'
+        ,vacancyTitle: 'Full-stack'
+        ,vacancyDescription: 'Really FULL-stack: React, Redux, Python, AWS, Lambda, ...'
       }
     },
     {
@@ -121,6 +135,8 @@ data =
         employees: '150',
         founded: '2018',
         about: 'https://pitch.com/jobs'
+        ,vacancyTitle: 'Senior Frontend'
+        ,vacancyDescription: 'React.js and JavaScript, ofcourse!'
       }
     },
     {
@@ -136,6 +152,8 @@ data =
         employees: '9',
         founded: '2016',
         about: 'https://www.wegaw.com/#section-5'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     },
     {
@@ -151,6 +169,8 @@ data =
         employees: '90',
         founded: '2017',
         about: 'https://www.amberscript.com/en/careers/'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     },
     {
@@ -166,6 +186,8 @@ data =
         employees: '103',
         founded: '2013',
         about: 'https://airtame.com/careers/'
+        ,vacancyTitle: 'Senior Frontend'
+        ,vacancyDescription: 'Just make cool ReactJS interfaces!'
       }
     },
     {
@@ -181,6 +203,8 @@ data =
         employees: '5',
         founded: '2020',
         about: 'https://bixoto.com/es/trabaja-con-nosotros/'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     },
     {
@@ -196,6 +220,8 @@ data =
         employees: '11',
         founded: '2021',
         about: 'https://lune.co/about'
+        ,vacancyTitle: 'Fullstack Software Engineer'
+        ,vacancyDescription: 'You know the drill: typescript, reactjs, postgresql, AWS, Kubernetes, ...'
       }
     },
     {
@@ -207,25 +233,12 @@ data =
       properties: {
         title: 'Flightradar',
         pics:'images/Flightradar.png',
-        description: 'Flightradar24 is a global flight tracking service that provides you with real-time information about thousands of aircraft',
+        description: 'A global flight tracking service',
         employees: '46',
         founded: '2006',
         about: 'https://careers.flightradar24.com/'
-      }
-    },
-    {
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [2.1428590977328366, 41.382908978249]
-      },
-      properties: {
-        title: 'Marfeel',
-        pics:'images/marfeel.jpeg',
-        description: 'Marfeel is an ad tech platform that revolutionizes the way publishers create, optimize and monetize mobile websites',
-        employees: '75',
-        founded: '2011',
-        about: 'https://touch.marfeel.com/careers/'
+        ,vacancyTitle: 'Senior C++'
+        ,vacancyDescription: 'C++ and Python on a Linux platform!'
       }
     },
     {
@@ -237,10 +250,12 @@ data =
       properties: {
         title: 'Deepnote',
         pics:'images/deepnote.jpeg',
-        description: 'Deepnote is a new kind of data science notebook. Jupyter-compatible with real-time collaboration and running in the cloud.',
+        description: 'A new kind of data science notebook. Jupyter-compatible with real-time collaboration and running in the cloud.',
         employees: '35',
         founded: '2019',
         about: 'https://deepnote.com/join-us'
+        ,vacancyTitle: 'Full-stack'
+        ,vacancyDescription: 'Typescript, React, GraphQL, Node.js, PostgreSQL, Redis, ...'
       }
     },
     {
@@ -256,23 +271,11 @@ data =
         employees: '12',
         founded: '2018',
         about: 'https://www.tryslip.com/about'
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     },
-    {
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [18.06162021375089, 59.342347271708164]
-      },
-      properties: {
-        title: 'Dreams',
-        pics:'images/dreams.webp',
-        description: 'The days when financial institutions could benefit from ignoring customers&#39 needs are over. Period.',
-        employees: '80',
-        founded: '2014',
-        about: 'https://www.getdreams.work/'
-      }
-    },
+
     {
       type: 'Feature',
       geometry: {
@@ -286,6 +289,8 @@ data =
         employees: '10',
         founded: '2016',
         about: 'https://talkjs.com/jobs/'
+        ,vacancyTitle: 'Full-stack'
+        ,vacancyDescription: 'Solve all React/TypeScript/Elixir problems!'
       }
     },
     {
@@ -295,12 +300,14 @@ data =
         coordinates: []
       },
       properties: {
-        title: '',
-        pics:'images/',
-        description: '',
-        employees: '',
-        founded: '',
-        about: ''
+        title: ''
+        ,pics:'images/'
+        ,description: ''
+        ,employees: ''
+        ,founded: ''
+        ,about: ''
+        ,vacancyTitle: ''
+        ,vacancyDescription: ''
       }
     }
   ]
