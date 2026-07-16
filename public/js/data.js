@@ -1,4 +1,4 @@
-data =
+window.startupData =
 {
   type: 'FeatureCollection',
   features: [{
@@ -28,7 +28,7 @@ data =
       properties: {
         title: 'Overstory',
         pics: 'images/overstory.jpeg',
-        description: 'Help solve our climate crisis by providing real-time intelligence about the planet&#39s vegetation',
+        description: "Help solve our climate crisis by providing real-time intelligence about the planet's vegetation",
         employees: '24',
         founded: '2018',
         about: 'https://www.overstory.com/careers'
@@ -97,7 +97,7 @@ data =
       properties: {
         title: 'Zen.Ly',
         pics:'images/zenly.png',
-        description: 'A map that lets you see your friends and what they&#39re up to',
+        description: "A map that lets you see your friends and what they're up to",
         employees: '100',
         founded: '2011',
         about: 'https://zen.ly/jobs'
@@ -285,7 +285,7 @@ data =
       properties: {
         title: 'TalkJS',
         pics:'images/talkjs.png',
-        description: 'We aim to provide you with the best-in-class chat API and SDKs so you won&#39t have to worry about chat yourself.',
+        description: "We aim to provide you with the best-in-class chat API and SDKs so you won't have to worry about chat yourself.",
         employees: '10',
         founded: '2016',
         about: 'https://talkjs.com/jobs/'

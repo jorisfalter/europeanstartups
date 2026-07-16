@@ -1,98 +1,127 @@
-const geojson = data;
+(function () {
+  "use strict";
 
-mapboxgl.accessToken = "MAPBOX_PUBLIC_TOKEN_REMOVED_FROM_ARCHIVE";
+  const sourceFeatures = window.startupData?.features ?? [];
+  const features = sourceFeatures.filter((feature) => {
+    const coordinates = feature?.geometry?.coordinates;
+    return Boolean(
+      feature?.properties?.title &&
+      Array.isArray(coordinates) &&
+      coordinates.length === 2 &&
+      coordinates.every(Number.isFinite)
+    );
+  });
 
-const map = new mapboxgl.Map({
-  container: "map",
-  style: "mapbox://styles/mapbox/streets-v11",
-  center: [10, 56],
-  zoom: 2.7,
-});
+  const status = document.getElementById("map-status");
+  const companyCard = document.getElementById("company-card");
+  const companyImage = document.getElementById("company-image");
+  const companyName = document.getElementById("company-name");
+  const companyMeta = document.getElementById("company-meta");
+  const companyDescription = document.getElementById("company-description");
+  const companyOpening = document.getElementById("company-opening");
+  const companyLink = document.getElementById("company-link");
+  const closeButton = document.getElementById("company-close");
 
-const vacancyDiv = document.getElementsByClassName("vacancy");
-const vacancySkills = document.getElementsByClassName("vacancy-skills");
-const vacancyEmployees = document.getElementsByClassName("vacancy-employees");
-const vacancyFounded = document.getElementsByClassName("vacancy-founded");
-const vacancyMission = document.getElementsByClassName("vacancy-mission");
-// const vacancyAbout = document.getElementsByClassName("vacancy-about");
+  document.getElementById("company-count").textContent = `${features.length} companies`;
 
-function buildVacancy() {
-  const vacancyEl = document.createElement("div");
-  vacancyEl.className = "vacancy";
-  vacancyEl.innerHTML =
-    "<h3>a new role title here</h3><p>a funny description here</p>";
-}
+  const map = new maplibregl.Map({
+    container: "map",
+    style: "https://tiles.openfreemap.org/styles/liberty",
+    center: [10, 56],
+    zoom: window.matchMedia("(max-width: 640px)").matches ? 2.4 : 3,
+    minZoom: 2,
+    maxZoom: 15,
+    attributionControl: false,
+  });
 
-// code from the next step will go here!
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+  map.addControl(
+    new maplibregl.AttributionControl({ compact: true }),
+    "bottom-right"
+  );
 
-// add markers to map
+  function safeExternalUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
 
-for (const feature of geojson.features) {
-  // create a HTML element for each feature
-  const el = document.createElement("div");
-  el.className = "marker";
+  function showCompany(feature) {
+    const properties = feature.properties;
+    const companyUrl = safeExternalUrl(properties.about);
+    const opening = String(properties.vacancyDescription || "").trim();
 
-  // make a marker for each feature and add to the map
-  new mapboxgl.Marker(el, {
-    offset: [0, -25],
-    focusAfterOpen: true,
-  })
-    .setLngLat(feature.geometry.coordinates)
-    .setPopup(
-      new mapboxgl.Popup({
-        offset: 25,
-      }) // add popups
-        .setHTML(
-          `<img src=${feature.properties.pics} width="200">
-      <!-- <h3>${feature.properties.title}</h3>
-      <p><i class="fa fa-bullseye" aria-hidden="true"></i>${
-        " " + feature.properties.description
-      }</p>
-      <p><i class="fas fa-users"></i>${
-        " Employees " + feature.properties.employees
-      }</p>
-      <p><i class="fas fa-play"></i>${
-        " Founded " + feature.properties.founded
-      }</p>
-      -->
-      <p><a href=${feature.properties.about} target="_blank">About ${
-            feature.properties.title
-          }</a></p>
+    companyImage.src = properties.pics;
+    companyImage.alt = `${properties.title} workplace`;
+    companyName.textContent = properties.title;
+    companyMeta.textContent = `${properties.employees} people · Founded ${properties.founded}`;
+    companyDescription.textContent = properties.description;
 
-      `
-        )
-        .on("open", () => {
-          $(vacancySkills).html(
-            feature.properties.vacancyDescription.substring(0, 40) + "..."
-          );
-          $(vacancyEmployees).html(
-            feature.properties.employees +
-              " Passionate people &middot Founded " +
-              feature.properties.founded
-          );
-          $(vacancyMission).html(
-            feature.properties.description.substring(0, 40) + "..."
-          );
+    companyOpening.hidden = !opening;
+    companyOpening.textContent = opening ? `2025 role snapshot: ${opening}` : "";
 
-          // $(vacancyAbout).html();
+    companyLink.hidden = !companyUrl;
+    if (companyUrl) {
+      companyLink.href = companyUrl;
+      companyLink.setAttribute("aria-label", `Visit ${properties.title} company page`);
+    }
 
-          $(vacancyDiv).show();
+    companyCard.hidden = false;
+    companyCard.classList.add("is-visible");
+  }
 
-          // // ---- all below to pan the selected company to center
-          // neLat = map.getBounds().toArray()[1][1]; // get ne latitude
-          // swLat = map.getBounds().toArray()[0][1]; // get sw latitude
-          //
-          // // we want to make sure the popup shows above the marker, so we want to pan the marker to the bottom
-          // screenHeightInDegrees = neLat - swLat;
-          // console.log(screenHeightInDegrees);
-          //
-          // // we nemen de gulden snede, de marker moet op 1/6 liggen > dus 1/3 van het midden
-          // idealPanMovement = (screenHeightInDegrees/3);
-          // map.panTo([feature.geometry.coordinates[0],(feature.geometry.coordinates[1]+idealPanMovement)]);
-        })
-        .on("close", () => {
-          $(vacancyDiv).hide();
-        })
-    )
-    .addTo(map);
-}
+  function hideCompany() {
+    companyCard.classList.remove("is-visible");
+    companyCard.hidden = true;
+  }
+
+  closeButton.addEventListener("click", hideCompany);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hideCompany();
+  });
+
+  for (const feature of features) {
+    const markerButton = document.createElement("button");
+    markerButton.type = "button";
+    markerButton.className = "startup-marker";
+    markerButton.setAttribute("aria-label", `Show ${feature.properties.title}`);
+    markerButton.title = feature.properties.title;
+
+    const popupContent = document.createElement("strong");
+    popupContent.textContent = feature.properties.title;
+    const popup = new maplibregl.Popup({
+      closeButton: false,
+      closeOnClick: false,
+      offset: 28,
+    }).setDOMContent(popupContent);
+
+    markerButton.addEventListener("mouseenter", () => popup.addTo(map));
+    markerButton.addEventListener("mouseleave", () => popup.remove());
+    markerButton.addEventListener("focus", () => popup.addTo(map));
+    markerButton.addEventListener("blur", () => popup.remove());
+    markerButton.addEventListener("click", () => {
+      showCompany(feature);
+      map.easeTo({ center: feature.geometry.coordinates, zoom: Math.max(map.getZoom(), 5) });
+    });
+
+    new maplibregl.Marker({ element: markerButton, anchor: "bottom" })
+      .setLngLat(feature.geometry.coordinates)
+      .setPopup(popup)
+      .addTo(map);
+  }
+
+  map.on("load", () => {
+    document.body.classList.add("map-ready");
+    status.hidden = true;
+  });
+
+  map.on("error", (event) => {
+    console.error("Map error", event.error);
+    status.hidden = false;
+    status.textContent = "The map could not be loaded.";
+    status.classList.add("is-error");
+  });
+})();

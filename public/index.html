@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An archived map of independent European startup teams.">
+  <title>European Startups</title>
+  <link rel="icon" href="css/mapbox-icon1.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl-5.12.0.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="map-header">
+    <div>
+      <p class="archive-label">Archived snapshot · January 2025</p>
+      <h1>European Startups</h1>
+      <p class="map-subtitle">Independent teams with 10–150 people, mapped across Europe.</p>
+    </div>
+    <p class="company-count" id="company-count" aria-live="polite"></p>
+  </header>
+
+  <main id="map" aria-label="Map of European startup locations"></main>
+
+  <aside class="company-card" id="company-card" aria-labelledby="company-name" hidden>
+    <button class="company-close" id="company-close" type="button" aria-label="Close company details" title="Close company details">×</button>
+    <img class="company-image" id="company-image" alt="">
+    <div class="company-content">
+      <p class="company-meta" id="company-meta"></p>
+      <h2 id="company-name"></h2>
+      <p class="company-description" id="company-description"></p>
+      <p class="company-opening" id="company-opening" hidden></p>
+      <a class="company-link" id="company-link" target="_blank" rel="noopener noreferrer">Visit company page <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <p class="map-status" id="map-status" role="status">Loading map…</p>
+
+  <script src="vendor/maplibre-gl-5.12.0.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
